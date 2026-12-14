@@ -1,0 +1,60 @@
+{
+  "name": "@mrhammo/funcddd",
+  "description": "Functional building blocks for TypeScript domain-driven design.",
+  "license": "MIT",
+  "author": "Thomas Hampson",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrhammo/funcddd"
+  },
+  "homepage": "https://github.com/mrhammo/funcddd/blob/main/README.md",
+  "bugs": {
+    "url": "https://github.com/mrhammo/funcddd/issues"
+  },
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "typescript",
+    "functional"
+  ],
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build && npm run build:example && node --test test/*.test.js examples/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.example.json",
+    "lint": "eslint \"src/**/*.{ts,mts,cts}\" \"test/**/*.{ts,mts,cts}\" \"examples/**/*.{ts,mts,cts}\"",
+    "build:example": "tsc -p tsconfig.example.json",
+    "format": "prettier --write \"**/*.{ts,mts,cts}\"",
+    "format:check": "prettier --check \"**/*.{ts,mts,cts}\""
+  },
+  "dependencies": {
+    "currency-codes": "^2.2.0",
+    "i18n-iso-countries": "^7.14.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}
