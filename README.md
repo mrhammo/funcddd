@@ -192,3 +192,9 @@ pnpm pack
 ```
 
 Inspect the dry-run output, then install the resulting `.tgz` in an isolated consumer and test imports and TypeScript declarations on the Node versions you intend to support. After verifying that exact artifact and its version, authenticate with npm, satisfy any account-required 2FA, and confirm access to the `@mrhammo` scope. Publish the verified file with `npm publish ./mrhammo-funcddd-0.1.0.tgz --access public` (adjust the filename for later versions). None of the build, packaging, consumer compatibility, authentication, or scope permissions have been verified as part of this preparation.
+
+### Automated releases
+
+Pushes to `main` can trigger a GitHub Actions release after verification. Configure the npm package's trusted publisher for owner `mrhammo`, repository `funcddd`, workflow `release.yml`, and no environment. It must be allowed to publish directly, not only stage packages. If the package does not yet exist, complete npm's first-publication setup before relying on the workflow. The workflow requests GitHub OIDC credentials; npm generates provenance on a successful trusted publication when both the package and source repository are public. Do not set `NPM_TOKEN` for this workflow.
+
+With no prior semantic-release tag, the first release defaults to `1.0.0`, irrespective of the manifest's current `0.1.0`; establish a valid baseline tag deliberately if a different starting point is required. The release job needs permission to push its version commit and tags to `main`, so branch protection may require configuration. GitHub events caused by `GITHUB_TOKEN` do not normally trigger further workflows. Release runs are queued up to GitHub's limit; failures or overflow need manual investigation. Live npm publication, registry signature checks, and GitHub permissions have not been verified. Do not publish manually alongside the workflow.
