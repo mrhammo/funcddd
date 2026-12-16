@@ -87,6 +87,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
     "test": "npm run build && npm run build:example && node --test test/*.test.js examples/*.test.js",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.example.json",
     "lint": "eslint \"src/**/*.{ts,mts,cts}\" \"test/**/*.{ts,mts,cts}\" \"examples/**/*.{ts,mts,cts}\"",
